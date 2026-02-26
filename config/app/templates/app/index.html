@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<h1>
+  <a href="{% url 'car_create' %}">Add Car</a> |
+  <a href="{% url 'category_create' %}">Add Category</a>
+</h1>
+
+{% for category in categories %}
+<ul>
+  <li>
+    <a href="{% url 'home' %} ">{{ category.name }}</a>
+    <a href="{% url 'category_update' category.pk %}">Edit</a>
+    <a href="{% url 'category_delete' category.pk %}">Delete</a>
+  </li>
+</ul>
+{% endfor %}
+
+{% if selected_category in category%}
+<h2>Cars</h2>
+{% endif %}
+
+
+<div>
+  {% for car in cars %}
+  <li>
+    <li>Name: {{ car.name }}</li>
+    <li>Colour: {{ car.colour }}</li>
+    <li>Year {{ car.year }}</li>
+    <li>Yuklangan vaqt : {{ car.upload_at }}</li>
+    <li>Sotuvdaligi: {{ car.on_sale }}</li>
+    <li>Categoriyasi: {{ car.category.name }}</li>
+    <li> {% if car.image %}<img src="{{ car.image.url }}" width="200px">{% endif %}</li>
+    <br>
+    <br>
+    <a href="{% url 'car_update' car.id %}">Update</a> |
+    <a href="{% url 'car_delete' car.id %}">Delete</a> |
+  </li>
+  {% endfor %}
+</div>
+
+    
+</body>
+</html>
+
